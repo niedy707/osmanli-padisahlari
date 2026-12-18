@@ -5,6 +5,7 @@
   const P = window.PADISAHLAR;
   const D = window.DONEMLER;
   const F = window.FETRET;
+  const POR = window.PORTRELER || {};
   const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
   const BAS = 1299, SON = 1924, ARALIK = SON - BAS; // 1922–1924: son halife (padişah değil)
   const GUN_YIL = 365.2425;
@@ -52,6 +53,23 @@
   const HILAL = `<svg class="hilal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.885 4.048A8 8 0 1 0 19.299 15.276A6.5 6.5 0 1 1 12.885 4.048Z"/></svg>`;
   const HALIFE_RENK = "#64748b";
   const isaret = (p) => (p.halife ? HILAL : p.no);
+  // Portre: kamu malı Commons görselleri (portreler.js). Kartta yuvarlak kırpılır, sıra numarası köşede rozet.
+  const fotoYol = (p) => `portre/${String(p.no).padStart(2, "0")}.webp`;
+  // kirp: [genişlik %, sol %, üst %] — yüz yuvarlağın ortasına gelecek şekilde büyütülmüş görsel
+  const kirpStil = (f) => (f.kirp ? `width:${f.kirp[0]}%;left:${f.kirp[1]}%;top:${f.kirp[2]}%` : "");
+  function rozetFoto(p, sinif) {
+    const f = POR[p.no];
+    if (!f) return `<span class="${sinif}">${isaret(p)}</span>`;
+    return `<span class="${sinif} foto"><i${f.kirp ? ' class="kirp"' : ""}><img src="${fotoYol(p)}" alt="" loading="lazy" decoding="async" style="${kirpStil(f)}"></i><b>${isaret(p)}</b></span>`;
+  }
+  function portreHTML(p) {
+    const f = POR[p.no];
+    if (!f) return "";
+    return `<figure class="portre">
+        <a href="${f.kaynak}" target="_blank" rel="noopener" title="Görselin Wikimedia Commons sayfası"><img src="${fotoYol(p)}" alt="${esc(p.ad)} portresi" decoding="async"></a>
+        <figcaption>${esc(f.kunye)} · ${f.lisans} · <a href="${f.kaynak}" target="_blank" rel="noopener">Commons</a></figcaption>
+      </figure>`;
+  }
   const kelime = (p) => (p.halife ? { makam: "Hilafet", makamda: "Halifelikte", cikis: "Nasıl halife oldu" }
     : { makam: "Saltanat", makamda: "Tahtta", cikis: "Tahta nasıl çıktı" });
 
@@ -214,7 +232,7 @@
     const secili = durum.secili === p.no, acik = durum.acik === p.no;
     return `<article class="kart${p.halife ? " halife" : ""}${secili ? " secili" : ""}${acik ? " acik" : ""}" id="p${p.no}" data-no="${p.no}" style="--renk:${p.r}">
       <button class="kart-bas" type="button" aria-expanded="${acik}" aria-controls="aile-${p.no}">
-        <span class="sira"${p.halife ? ' title="Halife — padişah değil, sıra numarası yok"' : ""}>${isaret(p)}</span>
+        ${rozetFoto(p, "sira")}
         <span class="kimlik">
           <span class="ad">${esc(p.ad)}</span>
           <span class="alt-ad">${esc(altAd(p))}</span>
@@ -394,7 +412,7 @@
     return `
       <header class="bilgi-bas" style="--renk:${p.r}">
         <span class="tutamac" aria-hidden="true"></span>
-        <span class="buyuk-sira">${isaret(p)}</span>
+        ${rozetFoto(p, "buyuk-sira")}
         <div><h2>${esc(p.ad)}</h2><p>${esc(ust)}</p></div>
         <div class="bilgi-dugmeler">
           <button class="ikon-dugme" type="button" data-git="${p.no - 1}" ${onceki ? "" : "disabled"} aria-label="Önceki padişah">‹</button>
@@ -403,7 +421,7 @@
         </div>
       </header>
       <div class="bilgi-kaydir">
-        <p class="ozet">${esc(p.ozet)}</p>
+        <div class="bilgi-ust">${portreHTML(p)}<p class="ozet">${esc(p.ozet)}</p></div>
         <dl class="kunye">
           ${satir("Doğum", `${tarihMetin(p.td)} <small>· ${esc(p.dogumYeri)}</small>`)}
           ${satir("Ölüm", `${tarihMetin(p.to)} <small>· ${esc(p.olumYeri)}</small>`)}

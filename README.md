@@ -32,7 +32,9 @@ Osmanlı padişahlarını baştan sona incelemek için tek sayfalık, derlemesiz
 | `site/index.html` | İskelet + logo (sol üstte, altında "Padişahlar") |
 | `site/styles.css` | Görünüm — Inter yazı tipi, açık arduvaz zemin (`#e2e8f0`), lacivert vurgu |
 | `site/app.js` | Arayüz: çizelge, liste, bilgi kutusu, arama/süzgeç/sıralama |
-| `site/data.js` | **Veri** — 36 padişah (`window.PADISAHLAR`) + dönemler + Fetret |
+| `site/data.js` | **Veri** — 36 padişah + son halife (`window.PADISAHLAR`) + dönemler + Fetret |
+| `site/portreler.js` | Portre künyeleri: ressam/tarih, lisans, Commons sayfası, kartta yüzü ortalayan `kirp` değerleri |
+| `site/portre/NN.webp` | 37 portre — 300 px genişlik, WebP, üst veri yok (toplam ~1 MB) |
 | `site/icon.svg` | Logo/favicon: lacivert kare üstünde altın hilal ve yıldız |
 
 ### Veri biçimi (`site/data.js`)
@@ -51,6 +53,20 @@ Revan'ın kalıcı alınmadığı, III. Murad ve II. Abdülhamid'in ölüm neden
 çeliştiği** noktalar düzeltilmedi, metinde "tartışmalı" diye bırakıldı: Osman Gazi'nin ölüm yılı (1324/1326),
 Orhan'ın tahta çıkışı, Ankara Savaşı günü (20/28 Temmuz 1402), I. Mustafa'nın doğumu, 1730 cülus günü gibi.
 1582 öncesi tarihler Jülyen takvimine göredir (Vikipedi ile aynı) — bkz. `COZUMLER.md`.
+
+## Görseller (18.12.2026)
+
+Bütün portreler **Wikimedia Commons**'tan, **kamu malı** (iki tanesi CC0). Her görselin ressamı, tarihi ve Commons
+sayfası bilgi kutusunda portrenin altında yazar (`site/portreler.js`). Seçim ilkeleri:
+
+- Lisansı şüpheli olanlar alınmadı: Vikipedi'nin İbrahim ve II. Ahmed sayfalarındaki görseller Pinterest kaynaklı
+  modern dijital çizimlerdi (CC BY-SA diye yüklenmiş); I. Mustafa, II. Osman, III. Osman ve IV. Mustafa'nınki CC BY-SA idi.
+  Yerlerine 1579 tarihli Şemâilnâme minyatürleri, John Young'ın 1815 gravürleri, Kapıdağlı ve Metropolitan Müzesi'nin
+  kamu malı görselleri kondu. IV. Mehmed ve I. Mahmud'un tam boy resimlerinde yüz çok küçük kaldığı için onlar da
+  John Young gravürüyle değiştirildi.
+- İşleme: Commons'un 400 px küçük boyu indirildi → `cwebp -q 72 -resize 300 0 -metadata none` → `exiftool` ile
+  EXIF/GPS denetimi (boş). Kartta yuvarlak kırpmada yüz ortalansın diye yüz konumları macOS Vision ile bulundu;
+  algılanmayan altı minyatürde (8, 12, 14, 15, 20, 22) elle işaretlendi.
 
 ## Halka açık uç — maliyet ve istek seli
 

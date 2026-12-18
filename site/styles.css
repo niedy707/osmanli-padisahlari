@@ -273,7 +273,7 @@ button { cursor: pointer; }
   text-align: left;
   padding: 14px 16px 14px 18px;
   display: grid;
-  grid-template-columns: 38px minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.8fr) 18px;
+  grid-template-columns: 54px minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.8fr) 18px;
   grid-template-areas:
     "sira kimlik saltanat omur ok"
     "sira kimlik bar bar ok";
@@ -292,6 +292,20 @@ button { cursor: pointer; }
   font-variant-numeric: tabular-nums;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
 }
+/* Portreli rozet: yuvarlak kırpılmış portre + köşede sıra numarası (halifede hilal) */
+.sira.foto, .buyuk-sira.foto { position: relative; padding: 0; background: var(--renk); box-shadow: 0 0 0 2px var(--renk), 0 2px 6px rgba(10, 22, 40, 0.18); }
+.sira.foto { width: 50px; height: 50px; }
+.foto > i { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+.foto > i > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.foto > i.kirp > img { position: absolute; height: auto; max-width: none; object-fit: fill; } /* konum portreler.js → kirp */
+.foto > b {
+  position: absolute; right: -5px; bottom: -4px;
+  min-width: 21px; height: 21px; padding: 0 4px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: var(--renk); color: #fff; border: 2px solid #fff;
+  font-size: 10.5px; font-weight: 800; line-height: 1;
+}
+.foto > b .hilal { width: 12px; height: 12px; }
 .kimlik { grid-area: kimlik; min-width: 0; }
 .ad { display: block; font-size: 17px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.25; }
 .alt-ad { display: block; font-size: 12.5px; color: var(--yazi-3); font-weight: 500; margin-top: 1px; }
@@ -475,6 +489,17 @@ button.kisi .git { flex: none; font-size: 15px; color: var(--yazi-3); }
 
 .bilgi-kaydir { overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 22px; }
 .ozet { margin: 0 0 14px; font-size: 14.5px; line-height: 1.6; color: var(--yazi); }
+.bilgi-ust { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 14px; }
+.bilgi-ust .ozet { margin: 0; }
+.bilgi-ust:not(:has(.portre)) { grid-template-columns: 1fr; }
+.portre { margin: 0; }
+.portre img {
+  display: block; width: 112px; max-height: 190px; object-fit: cover; object-position: 50% 0;
+  border-radius: 10px; background: #e2e8f0;
+  box-shadow: 0 0 0 1px var(--cizgi), 0 4px 12px rgba(10, 22, 40, 0.14);
+}
+.portre figcaption { margin-top: 6px; font-size: 10.5px; line-height: 1.35; color: var(--yazi-3); }
+.portre figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .kunye { display: grid; grid-template-columns: 112px minmax(0, 1fr); margin: 0 0 6px; font-size: 13.5px; }
 .kunye dt, .kunye dd { padding: 7px 0; border-bottom: 1px solid var(--cizgi-acik); }
 .kunye dt { color: var(--yazi-3); font-weight: 600; padding-right: 10px; }
@@ -658,7 +683,7 @@ button.kisi .git { flex: none; font-size: 15px; color: var(--yazi-3); }
 
   .kart { border-radius: 14px; }
   .kart-bas {
-    grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 16px;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 16px;
     grid-template-areas:
       "sira kimlik kimlik ok"
       "saltanat saltanat omur omur"
@@ -667,6 +692,7 @@ button.kisi .git { flex: none; font-size: 15px; color: var(--yazi-3); }
     padding: 12px 12px 12px 14px;
   }
   .sira { width: 30px; height: 30px; font-size: 12.5px; }
+  .sira.foto { width: 42px; height: 42px; }
   .ad { font-size: 16px; }
   .alt-ad { font-size: 12px; }
   .deger { font-size: 13px; white-space: normal; } /* dar ekranda "1 yıl 3 ay ·" sonra yıllar alt satıra */

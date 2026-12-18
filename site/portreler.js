@@ -1,0 +1,43 @@
+/* Portreler — hepsi Wikimedia Commons'tan, kamu malı (iki tanesi CC0). Dosyalar portre/NN.webp:
+   300 px genişlik, WebP, üst veri (EXIF/GPS) yok. Kaynak sayfası her görselin altında bağlantılıdır.
+   kirp: [genişlik %, sol %, üst %] — kartta yuvarlak içinde yüzü ortalamak için (yüz konumu macOS Vision ile
+   bulundu; 8, 12, 14, 15, 20, 22 numaralı minyatürlerde elle işaretlendi). */
+window.PORTRELER = {
+  1: { kunye: "Şemâilnâme minyatürü, 1579 (Millet Kütüphanesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Osman_I._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg", kirp: [219, -43.8, -107.2] },
+  2: { kunye: "Bilinmeyen sanatçı, 16. yüzyıl", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Metehanzade_orhangazi.jpg", kirp: [226, -74.5, -58.4] },
+  3: { kunye: "Şemâilnâme minyatürü, 1579 (Millet Kütüphanesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Murad_I._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg", kirp: [274, -71.1, -133.6] },
+  4: { kunye: "Şemâilnâme minyatürü, 1579 (Millet Kütüphanesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Bayezid_I._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg", kirp: [294, -120.9, -159.0] },
+  5: { kunye: "Şemâilnâme minyatürü, 1579 (Millet Kütüphanesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Mehmed_I._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg", kirp: [241, -48.1, -103.0] },
+  6: { kunye: "Şemâilnâme minyatürü, 1579 (Millet Kütüphanesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Murad_II._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg", kirp: [274, -95.2, -119.6] },
+  7: { kunye: "Gentile Bellini, 1480", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Bellini,_Gentile_-_Sultan_Mehmet_II.jpg", kirp: [258, -55.0, -91.4] },
+  8: { kunye: "Paolo Veronese'nin ardılı, 16. yüzyıl", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_(Nachfolger)_-_Sultan_Bajozeth_II._-_2246_-_Bavarian_State_Painting_Collections.jpg", kirp: [133, 0.0, -29.8] },
+  9: { kunye: "Nakkaş Osman, 1579", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Nakka%C5%9F_Selim.jpg", kirp: [261, -48.8, -90.3] },
+  10: { kunye: "Titian çevresi, 1530'lar", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg", kirp: [248, -61.6, -65.2] },
+  11: { kunye: "Nakkaş Osman, Şemâilnâme, 1579", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Portrait_of_Selim_II_by_Nakka%C5%9F_Osman,_%C5%9Eem%C3%A2%27iln%C3%A2me,_1579,_Istanbul,_Topkap%C4%B1_Saray%C4%B1_M%C3%BCzesi,_%D0%9D._1563.jpg", kirp: [248, -49.1, -87.6] },
+  12: { kunye: "Şemâilnâme minyatürü, 1579 (Millet Kütüphanesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Murad_III._Semailname_(Millet_Library,_Ali_Em%C3%AEr%C3%AE_Collection,_History,_MS_no._1216).jpg", kirp: [267, -91.3, -147.7] },
+  13: { kunye: "Cristofano dell'Altissimo, 16. yüzyıl", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Mehmet_III_of_the_Ottoman_Empire.jpg", kirp: [105, -4.7, -17.2] },
+  14: { kunye: "Bilinmeyen sanatçı, 17. yüzyıl başı", lisans: "CC0", kaynak: "https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Ahmet_I_(r._1603%E2%80%9317)_(cropped).jpg", kirp: [250, -97.5, -83.6] },
+  15: { kunye: "Osmanlı portresi, 17. yüzyıl sonu – 18. yüzyıl başı (Metropolitan Sanat Müzesi)", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Ottoman_portrait_of_Sultan_Mustafa_I_(r._1617%E2%80%9318;_1622%E2%80%9323),_late_17th%E2%80%93early_18th_century._Metropolitan_Museum_of_Art.jpg", kirp: [286, -114.3, -193.8] },
+  16: { kunye: "John Young, 1815 — Kapıdağlı'nın portresinden gravür", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Osman_II_by_John_Young.jpg", kirp: [194, -44.4, -47.8] },
+  17: { kunye: "Osmanlı minyatürü, 1623–1640", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:IV_Murat.jpg", kirp: [175, -21.2, -65.8] },
+  18: { kunye: "John Young, 1815 — Kapıdağlı'nın portresinden gravür", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Ibrahim_by_John_Young.jpg", kirp: [290, -99.6, -67.6] },
+  19: { kunye: "John Young, 1815 — Kapıdağlı'nın portresinden gravür", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Mehmed_IV_by_John_Young.jpg", kirp: [290, -84.2, -77.9] },
+  20: { kunye: "Osmanlı minyatürü, 1687–1691", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:II_Suleyman.jpg", kirp: [286, -41.4, -196.6] },
+  21: { kunye: "John Young, 1815 — Kapıdağlı'nın portresinden gravür", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Ahmed_II_by_John_Young.jpg", kirp: [300, -88.0, -60.8] },
+  22: { kunye: "Levnî, 18. yüzyıl başı", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Mustafa_II_dressed_in_full_armour.JPG", kirp: [300, -115.0, -155.3] },
+  23: { kunye: "Jean-Baptiste Vanmour, 18. yüzyıl", lisans: "CC0", kaynak: "https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Ahmed_III_(1673%E2%80%931736),_three-quarter-length,_standing,_with_a_view_onto_the_Bosphorus_and_the_Hagia_Sophia_by_Jean-Baptiste_Vanmour.jpg", kirp: [237, -75.4, -24.3] },
+  24: { kunye: "John Young, 1815 — Kapıdağlı'nın portresinden gravür", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Mahmud_I_by_John_Young.jpg", kirp: [263, -74.2, -108.0] },
+  25: { kunye: "John Young, 1815 — Kapıdağlı'nın portresinden gravür", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Osman_III_by_John_Young.jpg", kirp: [300, -80.5, -48.7] },
+  26: { kunye: "Silsilenâme minyatürü, 1770'ler", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Mustafa_III.jpg", kirp: [300, -96.7, -110.1] },
+  27: { kunye: "Ferdinando Tonioli'ye atfedilir, 1788", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Portrait_of_Abd%C3%BClhamid_I_of_the_Ottoman_Empire.jpg", kirp: [153, -26.6, -46.6] },
+  28: { kunye: "Konstantin Kapıdağlı, 1803", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Konstantin_Kapidagli_002.jpg", kirp: [300, -115.6, -49.7] },
+  29: { kunye: "Konstantin Kapıdağlı", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:IV._Mustafa.jpg", kirp: [300, -94.6, -204.8] },
+  30: { kunye: "Bilinmeyen ressam, 1839", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:II._Mahmud_(Bilinmeyen_Ressam).jpg", kirp: [300, -145.6, -12.5] },
+  31: { kunye: "Konstantin Cretius, 1846", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Abd%C3%BClmecid%27in_%C5%9Fehzadelik_zamanlar%C4%B1.jpg", kirp: [105, 0.0, 0.0] },
+  32: { kunye: "Pascal Sébah (fotoğraf), 1873", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Abd-ul-Aziz_-_P._Sebah_(1838-1910).jpg", kirp: [112, -7.9, 0.0] },
+  33: { kunye: "Bilinmeyen sanatçı, 19. yüzyıl", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Portrait_of_Murad_V.jpg", kirp: [167, -44.6, -26.8] },
+  34: { kunye: "Bilinmeyen sanatçı, 1899", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Gazi_Abd%C3%BCl_Hamid_II_-_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D8%A7%D9%84%D8%BA%D8%A7%D8%B2%D9%8A_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.png", kirp: [129, -11.2, -1.2] },
+  35: { kunye: "Carl Pietzner (fotoğraf), 1915", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Muhammed_Chan_V.,_Kaiser_der_Osmanen_1915_C._Pietzner.jpg", kirp: [229, -53.8, -14.0] },
+  36: { kunye: "George Grantham Bain koleksiyonu (fotoğraf), 1918", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Sultan_Mehmed_VI_of_the_Ottoman_Empire.jpg", kirp: [191, -52.8, 0.0] },
+  37: { kunye: "Jean Pascal Sébah (fotoğraf), 1923", lisans: "Kamu malı", kaynak: "https://commons.wikimedia.org/wiki/File:Portrait_Caliph_Abdulmecid_II.jpg", kirp: [300, -108.4, -44.8] }
+};

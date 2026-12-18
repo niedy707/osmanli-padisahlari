@@ -68,8 +68,6 @@
     p.samanlik = norm([p.ad, p.resmi, p.lakap, p.ozet, p.anne, p.baba, p.turbe, p.tahtaCikis, p.olumNedeni,
       p.dogumYeri, p.olumYeri, D[p.donem].ad, ...p.basarilar, ...p.husranlar, aile].join(" "));
   });
-  const ENUZUN = Math.max(...P.map((p) => p.gun));
-  const ENYASLI = Math.max(...P.map((p) => p.yas.y));
   const byNo = (n) => P.find((p) => p.no === n);
 
   /* ── Durum ──────────────────────────────── */
@@ -165,6 +163,17 @@
     const tek = p.dilim.length === 1 && p.dilim[0].yasBas.y === p.dilim[0].yasSon.y;
     return parca.join(" ve ") + (tek ? " yaşında" : " yaşları arası");
   }
+  // Tek çubuk: tamamı ömrü (doğum → ölüm), boyalı parçalar tahtta geçen yıllar — ömür içindeki gerçek yerinde.
+  function omurCubuk(p) {
+    const a = ondalik(p.td), L = Math.max(ondalik(p.to) - a, 0.1);
+    const parca = p.dilim.map((d) => {
+      const x = Math.min(98.8, Math.max(0, ((ondalik(d.bas) - a) / L) * 100));
+      const w = Math.min(100 - x, Math.max(1.2, ((ondalik(d.son) - ondalik(d.bas)) / L) * 100));
+      return `<i style="left:${x.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
+    }).join("");
+    const metin = `Ömrü ${yasMetin(p.yas)} yıl; tahtta ${sureMetin(p.gun, p.sureYak)} (${tahttaMetin(p).replace(/<[^>]+>/g, "")})`;
+    return `<span class="omur-cubuk" role="img" aria-label="${metin}" title="${metin}">${parca}</span>`;
+  }
   // Birden çok saltanat: her biri kendi satırında, tam yıllarla (1444–1446 / 1451–1481).
   function yillarHTML(p) {
     if (p.dilim.length === 1) return yilAraligi(p);
@@ -185,10 +194,8 @@
   }
   function kartHTML(p) {
     const secili = durum.secili === p.no, acik = durum.acik === p.no;
-    const yuzde = Math.max(2, (p.gun / ENUZUN) * 100).toFixed(1);
-    const yasYuzde = Math.max(2, (p.yas.y / ENYASLI) * 100).toFixed(1);
     return `<article class="kart${secili ? " secili" : ""}${acik ? " acik" : ""}" id="p${p.no}" data-no="${p.no}" style="--renk:${p.r}">
-      <button class="kart-bas${p.dilim.length > 1 ? " cift" : ""}" type="button" aria-expanded="${acik}" aria-controls="aile-${p.no}">
+      <button class="kart-bas" type="button" aria-expanded="${acik}" aria-controls="aile-${p.no}">
         <span class="sira">${p.no}</span>
         <span class="kimlik">
           <span class="ad">${esc(p.ad)}</span>
@@ -199,13 +206,12 @@
           <span class="etiket">Saltanat</span>
           <span class="deger"><b>${sureMetin(p.gun, p.sureYak)}</b> · ${yillarHTML(p)}</span>
           <span class="tahtta">${tahttaMetin(p)}</span>
-          <span class="cubuk"><i style="width:${yuzde}%"></i></span>
         </span>
         <span class="olcu omur">
           <span class="etiket">Ölüm yaşı</span>
           <span class="deger"><b>${yasMetin(p.yas)}</b> · ${p.td.yak ? "~" : ""}${p.td.y}–${p.to.y}</span>
-          <span class="cubuk yas"><i style="width:${yasYuzde}%"></i></span>
         </span>
+        ${omurCubuk(p)}
         <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="aile" id="aile-${p.no}">

@@ -317,6 +317,10 @@ button { cursor: pointer; }
 .etiket { display: block; font-size: 10.5px; font-weight: 650; color: var(--soluk); text-transform: uppercase; letter-spacing: 0.06em; }
 .deger { display: block; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .deger b { font-weight: 800; }
+.yillar { display: inline-grid; } /* iki saltanat alt alta; ilk satır "süre ·" ile aynı hizada */
+.tahtta { display: block; font-size: 12px; font-weight: 550; color: var(--yazi-2); margin-top: 1px; text-wrap: balance; }
+.nw { white-space: nowrap; }
+.kart-bas.cift .olcu { align-self: start; } /* iki ölçünün etiketleri aynı hizada kalsın */
 .cubuk { display: block; height: 5px; border-radius: 3px; background: var(--cizgi-acik); margin-top: 5px; overflow: hidden; }
 .cubuk i { display: block; height: 100%; border-radius: 3px; background: var(--renk); min-width: 3px; }
 .cubuk.yas i { background: var(--vurgu-2); opacity: 0.75; }

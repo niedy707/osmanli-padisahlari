@@ -60,6 +60,7 @@
     p.gun = p.dilim.reduce((t, d) => t + d.gun, 0);
     p.sureYak = p.dilim.some((d) => d.yak);
     p.yas = yasHesap(p.td, p.to);
+    p.dilim.forEach((d) => { d.yasBas = yasHesap(p.td, d.bas); d.yasSon = yasHesap(p.td, d.son); });
     p.tahtYas = yasHesap(p.td, p.dilim[0].bas);
     p.ilk = ondalik(p.dilim[0].bas);
     p.son = ondalik(p.dilim[p.dilim.length - 1].son);
@@ -154,6 +155,21 @@
     }
     return p.dilim.map((d) => d.bas.y + "–" + String(d.son.y).slice(-2)).join(", ");
   }
+  // Hükümdarlık yaşları: "26–71" (aynı yıl içinde bittiyse tek yaş). Doğum yılı yaklaşıksa başa "~".
+  function yasAraligi(d) {
+    const yak = d.yasBas.yak || d.yasSon.yak ? "~" : "";
+    return d.yasBas.y === d.yasSon.y ? yak + d.yasBas.y : `${yak}${d.yasBas.y}–${d.yasSon.y}`;
+  }
+  function tahttaMetin(p) {
+    const parca = p.dilim.map((d) => `<span class="nw">${yasAraligi(d)}</span>`);
+    const tek = p.dilim.length === 1 && p.dilim[0].yasBas.y === p.dilim[0].yasSon.y;
+    return parca.join(" ve ") + (tek ? " yaşında" : " yaşları arası");
+  }
+  // Birden çok saltanat: her biri kendi satırında, tam yıllarla (1444–1446 / 1451–1481).
+  function yillarHTML(p) {
+    if (p.dilim.length === 1) return yilAraligi(p);
+    return `<span class="yillar">${p.dilim.map((d) => `<span>${d.bas.y}–${d.son.y}</span>`).join("")}</span>`;
+  }
   function kisi(k, varsayilan) {
     const not = k.not ? `<small>${esc(k.not)}</small>` : "";
     if (k.p) {
@@ -172,7 +188,7 @@
     const yuzde = Math.max(2, (p.gun / ENUZUN) * 100).toFixed(1);
     const yasYuzde = Math.max(2, (p.yas.y / ENYASLI) * 100).toFixed(1);
     return `<article class="kart${secili ? " secili" : ""}${acik ? " acik" : ""}" id="p${p.no}" data-no="${p.no}" style="--renk:${p.r}">
-      <button class="kart-bas" type="button" aria-expanded="${acik}" aria-controls="aile-${p.no}">
+      <button class="kart-bas${p.dilim.length > 1 ? " cift" : ""}" type="button" aria-expanded="${acik}" aria-controls="aile-${p.no}">
         <span class="sira">${p.no}</span>
         <span class="kimlik">
           <span class="ad">${esc(p.ad)}</span>
@@ -181,7 +197,8 @@
         </span>
         <span class="olcu saltanat">
           <span class="etiket">Saltanat</span>
-          <span class="deger"><b>${sureMetin(p.gun, p.sureYak)}</b> · ${yilAraligi(p)}</span>
+          <span class="deger"><b>${sureMetin(p.gun, p.sureYak)}</b> · ${yillarHTML(p)}</span>
+          <span class="tahtta">${tahttaMetin(p)}</span>
           <span class="cubuk"><i style="width:${yuzde}%"></i></span>
         </span>
         <span class="olcu omur">
@@ -289,7 +306,7 @@
       ipucu.innerHTML = `Fetret Devri<small>${F.bas}–${F.son}</small>`;
     } else {
       const p = byNo(+b.dataset.no);
-      ipucu.innerHTML = `${p.no}. ${esc(p.ad)}<small>${yilAraligi(p)} · ${sureMetin(p.gun, p.sureYak)}</small>`;
+      ipucu.innerHTML = `${p.no}. ${esc(p.ad)}<small>${yilAraligi(p)} · ${sureMetin(p.gun, p.sureYak)} · ${tahttaMetin(p)}</small>`;
     }
     ipucu.hidden = false;
     ipucu.style.left = e.clientX + 14 + "px";
@@ -360,7 +377,7 @@
           ${satir("Ölüm yaşı", `<b>${yasMetin(p.yas)}</b>`)}
           ${satir(p.dilim.length > 1 ? "Saltanatları" : "Saltanat", dilimler)}
           ${satir(p.dilim.length > 1 ? "Toplam süre" : "Süre", `<b>${sureMetin(p.gun, p.sureYak, true)}</b>`)}
-          ${satir("Tahta çıkış", `${yasMetin(p.tahtYas)} yaşında`)}
+          ${satir("Tahtta", tahttaMetin(p))}
           ${satir("Annesi", esc(p.anne))}
           ${satir("Babası", esc(p.baba))}
           ${satir("Türbesi", esc(p.turbe))}

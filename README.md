@@ -4,9 +4,10 @@ Osmanlı padişahlarını baştan sona incelemek için tek sayfalık, derlemesiz
 
 - **Solda zaman çizelgesi** (1299 → 1922, üstten alta): her çubuk bir saltanat, boyu süresiyle orantılı;
   renk dönemi gösterir, taralı bölüm Fetret Devri'dir. Çubuğa tıklayınca o padişaha gider.
-- **Ortada liste:** sıra, saltanat yılları ve süresi, ölüm yaşı, ölüm/indirilme rozetleri.
+- **Ortada liste:** sıra, saltanat yılları ve süresi (iki kez tahta çıkanlarda yıllar alt alta), hangi yaşları arasında
+  hüküm sürdüğü, ölüm yaşı, ölüm/indirilme rozetleri.
   Karta tıklayınca **zevceleri, çocukları ve kardeşleri** açılır; padişah olan çocuk/kardeşe tıklanınca ona geçilir.
-- **Sağda bilgi kutusu:** künye (doğum, ölüm, saltanat, tahta çıkış yaşı, anne/baba, türbe), tahta nasıl çıktı,
+- **Sağda bilgi kutusu:** künye (doğum, ölüm, saltanat, tahttaki yaşları, anne/baba, türbe), tahta nasıl çıktı,
   nasıl öldü, başarıları, hüsranları. Telefonda/tablette alttan açılan sayfa olur.
 - Arama (padişah, eş, çocuk, savaş adı ya da yıl — `1453`), dönem süzgeci, sıralama (en uzun/kısa saltanat,
   en genç/yaşlı ölüm, en genç tahta çıkış), klavye ile ↑/↓, `#p10` gibi doğrudan bağlantı.

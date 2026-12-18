@@ -20,6 +20,7 @@ Osmanlı padişahlarını baştan sona incelemek için tek sayfalık, derlemesiz
 | Yerel | `python3 -m http.server 3061 --bind 127.0.0.1 --directory site` → http://127.0.0.1:3061 (ya da `.claude/launch.json` → `padisahlar`) |
 | Port | `3061` (sabit; yerel port kaydına işli) |
 | Canlı | https://osmanli-padisahlari.vercel.app — Vercel projesi `osmanli-padisahlari`, **Git'e bağlı değil**: `site/` klasöründen `vercel deploy --prod` |
+| Depo | https://github.com/niedy707/osmanli-padisahlari — **public** (18.12.2026). Commit e-postası GitHub `noreply` adresi (depo yerel ayarı). Push yayın tetiklemez |
 
 ## Dosyalar
 

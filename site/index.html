@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Padişahlar · Osmanlı Hanedanı 1299–1922</title>
+  <meta name="description" content="Osmanlı padişahları baştan sona: saltanat yılları ve süreleri, ölüm yaşları, eşleri, çocukları, kardeşleri; nasıl tahta çıktıkları, nasıl öldükleri, başarıları ve hüsranları.">
+  <meta name="theme-color" content="#0A1628">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="#" aria-label="Padişahlar — başa dön">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-zemin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#0A1628"/></linearGradient>
+          <linearGradient id="lg-altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d4a017"/></linearGradient>
+          <mask id="lg-hilal"><rect width="64" height="64" fill="#fff"/><circle cx="32.5" cy="32" r="13" fill="#000"/></mask>
+        </defs>
+        <rect width="64" height="64" rx="15" fill="url(#lg-zemin)"/>
+        <circle cx="27.5" cy="32" r="16" fill="url(#lg-altin)" mask="url(#lg-hilal)"/>
+        <path fill="url(#lg-altin)" d="M39 32 L44.07 30.24 L44.18 24.87 L47.43 29.15 L52.57 27.59 L49.5 32 L52.57 36.41 L47.43 34.85 L44.18 39.13 L44.07 33.76 Z"/>
+      </svg>
+      <span class="marka-ad">Padişahlar</span>
+    </a>
+    <div class="baslik">
+      <h1>Osmanlı Padişahları</h1>
+      <p>1299 – 1922 · 36 padişah · 623 yıl</p>
+    </div>
+    <dl class="sayilar" id="sayilar"></dl>
+  </header>
+
+  <div class="arac" role="search">
+    <label class="ara">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="ara" type="search" placeholder="Ara: padişah, eş, çocuk, savaş…" autocomplete="off" aria-label="Ara">
+    </label>
+    <div class="donemler" id="donemler" role="group" aria-label="Dönem"></div>
+    <label class="sirala">
+      <span>Sırala</span>
+      <select id="sirala">
+        <option value="sira">Tahta çıkış sırası</option>
+        <option value="saltanat-uzun">En uzun saltanat</option>
+        <option value="saltanat-kisa">En kısa saltanat</option>
+        <option value="yas-genc">En genç ölen</option>
+        <option value="yas-yasli">En yaşlı ölen</option>
+        <option value="tahta-genc">En genç tahta çıkan</option>
+      </select>
+    </label>
+  </div>
+
+  <main class="duzen">
+    <aside class="cizelge" id="cizelge" aria-label="Zaman çizelgesi (1299–1922)"></aside>
+    <section class="liste" id="liste" aria-label="Padişahlar"></section>
+    <aside class="bilgi" id="bilgi" aria-label="Ayrıntılar"></aside>
+  </main>
+
+  <footer class="alt">
+    <p><b>Kaynak notu.</b> Veriler genel tarih kaynaklarından ve Türkçe/İngilizce Vikipedi'den derlendi. Kuruluş dönemi padişahlarının doğum tarihleri tartışmalıdır (<b>~</b> yaklaşık demektir). Eş, çocuk ve kardeş listeleri <b>seçkidir</b>; tam liste değildir.</p>
+    <p>Dönem adları (Kuruluş, Yükselme, Duraklama, Gerileme, Dağılma) klasik ders kitabı dönemlendirmesidir; güncel tarihçilik bu ayrımı tartışır. Son halife Abdülmecid Efendi (1922–1924) padişah değildi, listede yer almaz.</p>
+  </footer>
+
+  <div class="ipucu" id="ipucu" role="tooltip" hidden></div>
+  <div class="perde" id="perde" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

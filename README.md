@@ -7,6 +7,9 @@ Osmanlı padişahlarını baştan sona incelemek için tek sayfalık, derlemesiz
 - **Ortada liste:** sıra, saltanat yılları ve süresi (iki kez tahta çıkanlarda yıllar alt alta), hangi yaşları arasında
   hüküm sürdüğü, ölüm yaşı, ölüm/indirilme rozetleri. Altta tek çubuk: tamamı ömrü (doğum → ölüm), boyalı
   parça(lar) tahtta geçen yıllar, ömür içindeki gerçek yerinde.
+- **Son halife Abdülmecid Efendi (1922–1924):** padişah değil — listenin sonunda, "Saltanatın kaldırılması" ayracından
+  sonra; numarası yok (hilal işareti), kesik çerçeveli kart, `#halife` bağlantısı. Üst sayılara, rekorlara ve süre/yaş
+  sıralamalarına katılmaz (veride `halife: true`, iç anahtar `no: 37`).
   Karta tıklayınca **zevceleri, çocukları ve kardeşleri** açılır; padişah olan çocuk/kardeşe tıklanınca ona geçilir.
 - **Sağda bilgi kutusu:** künye (doğum, ölüm, saltanat, tahttaki yaşları, anne/baba, türbe), tahta nasıl çıktı,
   nasıl öldü, başarıları, hüsranları. Telefonda/tablette alttan açılan sayfa olur.

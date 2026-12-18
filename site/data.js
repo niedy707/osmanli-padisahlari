@@ -1201,7 +1201,7 @@ window.PADISAHLAR = [
     cocuklar: [
       { ad: "Şehzade Yusuf İzzeddin", not: "veliaht; 1916'da öldü" },
       { ad: "Şehzade Mahmud Celaleddin" },
-      { ad: "Abdülmecid Efendi", not: "son halife (1922–1924); padişah değildi" },
+      { ad: "Abdülmecid Efendi", not: "son halife (1922–1924); padişah değildi", p: 37 },
       { ad: "Şehzade Mehmed Şevket" },
       { ad: "Saliha Sultan" }, { ad: "Nazime Sultan" }, { ad: "Esma Sultan" }, { ad: "Emine Sultan" }
     ],
@@ -1366,6 +1366,49 @@ window.PADISAHLAR = [
       { ad: "V. Murad", p: 33 },
       { ad: "II. Abdülhamid", p: 34 },
       { ad: "V. Mehmed Reşad", p: 35 }
+    ]
+  },
+  {
+    // Padişah DEĞİL: son halife. Arayüzde sıra numarası gösterilmez (iç anahtar 37), istatistiklere ve
+    // süre/yaş sıralamalarına girmez. Kaynak: TR/EN Vikipedi (18.12.2026).
+    no: 37, halife: true, ad: "Abdülmecid Efendi", resmi: "II. Abdülmecid", lakap: "", donem: "dagilma",
+    dogum: "1868-05-29", dogumYeri: "İstanbul (Dolmabahçe Sarayı); bazı kaynaklarda 30 Mayıs",
+    olum: "1944-08-23", olumYeri: "Paris, Fransa",
+    saltanat: [["1922-11-18", "1924-03-03"]],
+    anne: "Hayranidil Kadın", baba: "Abdülaziz",
+    turbe: "Medine, Cennetü'l-Bakî (1954)",
+    tahtaCikis: "4 Temmuz 1918'de Vahdeddin tahta çıkınca veliaht oldu. TBMM 1 Kasım 1922'de saltanatı kaldırdı; Vahdeddin ülkeden ayrılınca Meclis onu yalnız halife olarak seçti (18 Kasım 1922, 162 mebustan 148 oy; bazı kaynaklarda 19 Kasım). Padişah olmadı: saltanat ve devlet başkanlığı yetkisi verilmedi.",
+    sonu: "hilafet", olumTuru: "dogal",
+    olumNedeni: "3 Mart 1924'te hilafet kaldırıldı; hanedanla birlikte aynı gece yurt dışına çıkarıldı, önce İsviçre'ye, sonra Fransa'ya (Nice, Paris) yerleşti. 23 Ağustos 1944'te Paris'te kalp krizinden öldü. Türkiye'ye gömülmesine izin verilmedi; cenazesi yaklaşık on yıl Paris Camii'nde bekletildi, 1954'te Medine'de toprağa verildi.",
+    ozet: "Son Osmanlı halifesi — padişah değildi. Saltanat kaldırıldıktan sonra Meclis onu yalnız dinî makam olarak halife seçti; 1924'te hilafet de kaldırıldı. Hanedanın en tanınmış ressamı ve müzisyeniydi.",
+    basarilar: [
+      "Ressamdı: 'Haremde Beethoven' ve 'Haremde Goethe' en bilinen tablolarıdır; hocaları Osman Hamdi Bey ve Salvatore Valeri'ydi",
+      "'Yavuz Sultan Selim' tablosu 1917 Viyana sergisinde gösterildi",
+      "1909'da kurulan Osmanlı Ressamlar Cemiyeti'nin fahri başkanı ve hamisiydi",
+      "Piyano ve keman çaldı, oda müziği eserleri besteledi",
+      "Hilal-i Ahmer Cemiyeti'nin (bugünkü Kızılay) fahri başkanlığını yaptı"
+    ],
+    husranlar: [
+      "Halife olarak siyasi yetkisi yoktu; yalnız dinî bir makam olarak seçildi",
+      "1920'de Dolmabahçe'de göz hapsinde tutuldu",
+      "Hilafet 3 Mart 1924'te kaldırıldı; hanedanın bütün üyeleriyle birlikte sürgüne gönderildi",
+      "Ölünce Türkiye'ye gömülmesine izin verilmedi"
+    ],
+    zevceler: [
+      { ad: "Şehsuvar Kadınefendi", not: "Ömer Faruk Efendi'nin annesi; evlilik 1896" },
+      { ad: "Hayrünnisa Kadın", not: "evlilik 1902" },
+      { ad: "Atiye Mehisti Kadınefendi", not: "Dürrüşehvar Sultan'ın annesi; evlilik 1912" },
+      { ad: "Mihrimah Bihruz Kadın", not: "evlilik yılı kaynaklarda 1912 ya da 1921" }
+    ],
+    cocuklar: [
+      { ad: "Ömer Faruk Efendi", not: "Vahdeddin'in kızı Sabiha Sultan'la evlendi" },
+      { ad: "Dürrüşehvar Sultan", not: "Haydarabad Nizamı'nın oğluyla evlendi" }
+    ],
+    kardesler: [
+      { ad: "Şehzade Yusuf İzzeddin", not: "veliaht; 1916'da öldü (resmî açıklamaya göre intihar)" },
+      { ad: "Şehzade Mahmud Celaleddin" },
+      { ad: "Şehzade Mehmed Şevket" },
+      { ad: "Saliha Sultan" }, { ad: "Nazime Sultan" }, { ad: "Esma Sultan" }, { ad: "Emine Sultan" }
     ]
   }
 ];

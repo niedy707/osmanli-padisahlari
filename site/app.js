@@ -6,7 +6,7 @@
   const D = window.DONEMLER;
   const F = window.FETRET;
   const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-  const BAS = 1299, SON = 1922, ARALIK = SON - BAS;
+  const BAS = 1299, SON = 1924, ARALIK = SON - BAS; // 1922–1924: son halife (padişah değil)
   const GUN_YIL = 365.2425;
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => Array.from(k.querySelectorAll(s));
@@ -48,9 +48,16 @@
   }
   const yasMetin = (o) => (o.yak ? "~" : "") + o.y;
 
+  // Son halife için hilal işareti (sıra numarası yerine) — padişah değildir, numara verilmez.
+  const HILAL = `<svg class="hilal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.885 4.048A8 8 0 1 0 19.299 15.276A6.5 6.5 0 1 1 12.885 4.048Z"/></svg>`;
+  const HALIFE_RENK = "#64748b";
+  const isaret = (p) => (p.halife ? HILAL : p.no);
+  const kelime = (p) => (p.halife ? { makam: "Hilafet", makamda: "Halifelikte", cikis: "Nasıl halife oldu" }
+    : { makam: "Saltanat", makamda: "Tahtta", cikis: "Tahta nasıl çıktı" });
+
   /* ── Hazırlık: her padişah için hesaplanan alanlar ── */
   P.forEach((p) => {
-    p.r = D[p.donem].renk;
+    p.r = p.halife ? HALIFE_RENK : D[p.donem].renk;
     p.td = tarih(p.dogum);
     p.to = tarih(p.olum);
     p.dilim = p.saltanat.map(([a, b]) => {
@@ -69,6 +76,14 @@
       p.dogumYeri, p.olumYeri, D[p.donem].ad, ...p.basarilar, ...p.husranlar, aile].join(" "));
   });
   const byNo = (n) => P.find((p) => p.no === n);
+  const PS = P.filter((p) => !p.halife); // istatistik ve rekorlar yalnız padişahlar
+  const HALIFE = P.find((p) => p.halife);
+  const hashOf = (p) => (p.halife ? "#halife" : "#p" + p.no);
+  function hashNo(h) {
+    if (h === "#halife") return HALIFE && HALIFE.no;
+    const m = h.match(/^#p(\d{1,2})$/);
+    return m && byNo(+m[1]) && !byNo(+m[1]).halife ? +m[1] : null;
+  }
 
   /* ── Durum ──────────────────────────────── */
   const durum = { secili: null, acik: null, donem: null, ara: "", sira: "sira", sayfa: "gozat" };
@@ -76,11 +91,11 @@
 
   /* ── Üst sayılar ────────────────────────── */
   (function sayilar() {
-    const ortSalt = P.reduce((t, p) => t + p.gun, 0) / P.length / GUN_YIL;
-    const ortYas = P.reduce((t, p) => t + p.yas.y, 0) / P.length;
-    const oldurulen = P.filter((p) => p.olumTuru === "oldurulme").length;
+    const ortSalt = PS.reduce((t, p) => t + p.gun, 0) / PS.length / GUN_YIL;
+    const ortYas = PS.reduce((t, p) => t + p.yas.y, 0) / PS.length;
+    const oldurulen = PS.filter((p) => p.olumTuru === "oldurulme").length;
     $("#sayilar").innerHTML = [
-      ["Padişah", P.length],
+      ["Padişah", PS.length],
       ["Ort. saltanat", sayi(ortSalt) + "<small> yıl</small>"],
       ["Ort. ömür", sayi(ortYas, 0) + "<small> yaş</small>"],
       ["Öldürülen", oldurulen],
@@ -112,12 +127,13 @@
       const y = +q;
       return p.dilim.some((d) => d.bas.y <= y && y <= d.son.y) || (q.length <= 2 && p.no === y);
     }
-    if (/^\d{1,2}$/.test(q)) return p.no === +q;
+    if (/^\d{1,2}$/.test(q)) return !p.halife && p.no === +q;
     return norm(q).split(/\s+/).every((k) => p.samanlik.includes(k));
   }
   function sirali(liste) {
-    const l = liste.slice();
     const s = durum.sira;
+    // Halife padişah değil: süre/yaş sıralamalarında yer almaz, yalnız kronolojik listede en sonda durur.
+    const l = s === "sira" ? liste.slice() : liste.filter((p) => !p.halife);
     if (s === "saltanat-uzun") l.sort((a, b) => b.gun - a.gun);
     else if (s === "saltanat-kisa") l.sort((a, b) => a.gun - b.gun);
     else if (s === "yas-genc") l.sort((a, b) => a.yas.y - b.yas.y || a.no - b.no);
@@ -131,16 +147,18 @@
     dogal: "Doğal ölüm", savas: "Savaşta şehit", esaret: "Esarette öldü",
     oldurulme: "Öldürüldü", supheli: "Şüpheli ölüm",
   };
-  const SONU = { indirildi: "Tahttan indirildi", kaldirildi: "Saltanat kaldırıldı", feragat: "Tahtı bıraktı" };
+  const SONU = { indirildi: "Tahttan indirildi", kaldirildi: "Saltanat kaldırıldı", feragat: "Tahtı bıraktı", hilafet: "Hilafet kaldırıldı" };
 
   function rozetler(p) {
     const r = [];
+    if (p.halife) r.push(`<span class="rozet padisah-degil">Padişah değil</span>`);
     if (p.dilim.length > 1) r.push(`<span class="rozet">2 kez tahta çıktı</span>`);
     if (SONU[p.sonu]) r.push(`<span class="rozet ${p.sonu}">${SONU[p.sonu]}</span>`);
     if (p.olumTuru !== "dogal") r.push(`<span class="rozet ${p.olumTuru}">${OLUM[p.olumTuru]}</span>`);
     return r.join("");
   }
   function altAd(p) {
+    if (p.halife) return p.resmi + " · son Osmanlı halifesi";
     const parca = [];
     if (p.resmi !== p.ad) parca.push(p.resmi);
     if (p.lakap && !p.ad.includes(p.lakap.split(" ")[0])) parca.push(p.lakap);
@@ -171,7 +189,7 @@
       const w = Math.min(100 - x, Math.max(1.2, ((ondalik(d.son) - ondalik(d.bas)) / L) * 100));
       return `<i style="left:${x.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
     }).join("");
-    const metin = `Ömrü ${yasMetin(p.yas)} yıl; tahtta ${sureMetin(p.gun, p.sureYak)} (${tahttaMetin(p).replace(/<[^>]+>/g, "")})`;
+    const metin = `Ömrü ${yasMetin(p.yas)} yıl; ${kelime(p).makamda.toLocaleLowerCase("tr")} ${sureMetin(p.gun, p.sureYak)} (${tahttaMetin(p).replace(/<[^>]+>/g, "")})`;
     return `<span class="omur-cubuk" role="img" aria-label="${metin}" title="${metin}">${parca}</span>`;
   }
   // Birden çok saltanat: her biri kendi satırında, tam yıllarla (1444–1446 / 1451–1481).
@@ -184,7 +202,7 @@
     if (k.p) {
       const h = byNo(k.p);
       return `<button class="kisi" type="button" data-git="${k.p}" style="--renk:${h.r}" title="${esc(h.ad)} sayfasına git">
-        <span class="mini-sira">${k.p}</span><span class="kisi-metin">${esc(k.ad)}${not}</span><span class="git" aria-hidden="true">›</span></button>`;
+        <span class="mini-sira">${isaret(h)}</span><span class="kisi-metin">${esc(k.ad)}${not}</span><span class="git" aria-hidden="true">›</span></button>`;
     }
     return `<div class="kisi">${esc(k.ad)}${not}</div>`;
   }
@@ -194,17 +212,17 @@
   }
   function kartHTML(p) {
     const secili = durum.secili === p.no, acik = durum.acik === p.no;
-    return `<article class="kart${secili ? " secili" : ""}${acik ? " acik" : ""}" id="p${p.no}" data-no="${p.no}" style="--renk:${p.r}">
+    return `<article class="kart${p.halife ? " halife" : ""}${secili ? " secili" : ""}${acik ? " acik" : ""}" id="p${p.no}" data-no="${p.no}" style="--renk:${p.r}">
       <button class="kart-bas" type="button" aria-expanded="${acik}" aria-controls="aile-${p.no}">
-        <span class="sira">${p.no}</span>
+        <span class="sira"${p.halife ? ' title="Halife — padişah değil, sıra numarası yok"' : ""}>${isaret(p)}</span>
         <span class="kimlik">
           <span class="ad">${esc(p.ad)}</span>
           <span class="alt-ad">${esc(altAd(p))}</span>
           ${rozetler(p) ? `<span class="rozetler">${rozetler(p)}</span>` : ""}
         </span>
         <span class="olcu saltanat">
-          <span class="etiket">Saltanat</span>
-          <span class="deger"><b>${sureMetin(p.gun, p.sureYak)}</b> · ${yillarHTML(p)}</span>
+          <span class="etiket">${kelime(p).makam}</span>
+          <span class="deger"><b>${sureMetin(p.gun, p.sureYak)}</b> · <span class="nw">${yillarHTML(p)}</span></span>
           <span class="tahtta">${tahttaMetin(p)}</span>
         </span>
         <span class="olcu omur">
@@ -226,6 +244,12 @@
       oğulları Süleyman, İsa, Musa ve Mehmed çelebiler 11 yıl taht için savaştı. Devleti yeniden birleştiren Çelebi Mehmed oldu.</div>`;
   }
 
+  function saltanatSonuHTML() {
+    return `<div class="fetret ayrac-halife" role="note"><b>Saltanatın kaldırılması · 1 Kasım 1922</b> — TBMM saltanatı kaldırdı;
+      Vahdeddin 17 Kasım'da ülkeden ayrıldı. Hilafet hanedanda kaldı: Meclis, veliaht Abdülmecid Efendi'yi <b>yalnız halife</b>
+      olarak seçti. Padişah değildi; 3 Mart 1924'te hilafet de kaldırıldı.</div>`;
+  }
+
   /* ── Liste ──────────────────────────────── */
   const liste = $("#liste");
   let gorunur = new Set();
@@ -236,6 +260,7 @@
     const sirayla = durum.sira === "sira" && !durum.ara.trim() && !durum.donem;
     let html = "";
     l.forEach((p) => {
+      if (sirayla && p.halife) html += saltanatSonuHTML();
       html += kartHTML(p);
       if (sirayla && p.no === F.sonra) html += fetretHTML();
     });
@@ -288,7 +313,7 @@
     P.forEach((p) => {
       p.dilim.forEach((d) => {
         const a = ondalik(d.bas), b = ondalik(d.son);
-        h += `<button class="cz-bar${p.no % 2 ? " tek" : ""}" type="button" data-no="${p.no}"
+        h += `<button class="cz-bar${p.halife ? " halife" : p.no % 2 ? " tek" : ""}" type="button" data-no="${p.no}"
           style="--renk:${p.r};top:${yuzdeY(a)}%;height:${yuzdeY(b) - yuzdeY(a)}%"
           aria-label="${esc(p.ad)}, ${d.bas.y}–${d.son.y}"></button>`;
       });
@@ -312,7 +337,7 @@
       ipucu.innerHTML = `Fetret Devri<small>${F.bas}–${F.son}</small>`;
     } else {
       const p = byNo(+b.dataset.no);
-      ipucu.innerHTML = `${p.no}. ${esc(p.ad)}<small>${yilAraligi(p)} · ${sureMetin(p.gun, p.sureYak)} · ${tahttaMetin(p)}</small>`;
+      ipucu.innerHTML = `${p.halife ? "Halife (padişah değil): " : p.no + ". "}${esc(p.ad)}<small>${yilAraligi(p)} · ${sureMetin(p.gun, p.sureYak)} · ${tahttaMetin(p)}</small>`;
     }
     ipucu.hidden = false;
     ipucu.style.left = e.clientX + 14 + "px";
@@ -363,11 +388,13 @@
     const onceki = byNo(p.no - 1), sonraki = byNo(p.no + 1);
     const dilimler = p.dilim.map((x) =>
       `${tarihMetin(x.bas)} – ${tarihMetin(x.son)}${p.dilim.length > 1 ? ` <small>(${sureMetin(x.gun, x.yak, true)})</small>` : ""}`).join("<br>");
-    const ust = [p.resmi !== p.ad ? p.resmi : "", p.lakap, d.ad + " dönemi"].filter(Boolean).join(" · ");
+    const ust = p.halife ? p.resmi + " · son halife · padişah değil"
+      : [p.resmi !== p.ad ? p.resmi : "", p.lakap, d.ad + " dönemi"].filter(Boolean).join(" · ");
+    const k = kelime(p);
     return `
       <header class="bilgi-bas" style="--renk:${p.r}">
         <span class="tutamac" aria-hidden="true"></span>
-        <span class="buyuk-sira">${p.no}</span>
+        <span class="buyuk-sira">${isaret(p)}</span>
         <div><h2>${esc(p.ad)}</h2><p>${esc(ust)}</p></div>
         <div class="bilgi-dugmeler">
           <button class="ikon-dugme" type="button" data-git="${p.no - 1}" ${onceki ? "" : "disabled"} aria-label="Önceki padişah">‹</button>
@@ -381,14 +408,14 @@
           ${satir("Doğum", `${tarihMetin(p.td)} <small>· ${esc(p.dogumYeri)}</small>`)}
           ${satir("Ölüm", `${tarihMetin(p.to)} <small>· ${esc(p.olumYeri)}</small>`)}
           ${satir("Ölüm yaşı", `<b>${yasMetin(p.yas)}</b>`)}
-          ${satir(p.dilim.length > 1 ? "Saltanatları" : "Saltanat", dilimler)}
+          ${satir(p.dilim.length > 1 ? "Saltanatları" : k.makam, dilimler)}
           ${satir(p.dilim.length > 1 ? "Toplam süre" : "Süre", `<b>${sureMetin(p.gun, p.sureYak, true)}</b>`)}
-          ${satir("Tahtta", tahttaMetin(p))}
+          ${satir(k.makamda, tahttaMetin(p))}
           ${satir("Annesi", esc(p.anne))}
           ${satir("Babası", esc(p.baba))}
           ${satir("Türbesi", esc(p.turbe))}
         </dl>
-        <section class="bolum"><h3>Tahta nasıl çıktı</h3><p>${esc(p.tahtaCikis)}</p></section>
+        <section class="bolum"><h3>${k.cikis}</h3><p>${esc(p.tahtaCikis)}</p></section>
         <section class="bolum"><h3>Nasıl öldü</h3>
           <div class="olum-kutu rozet-renk ${p.olumTuru}" style="${olumRenk(p.olumTuru)}">
             <span class="rozet ${p.olumTuru}">${OLUM[p.olumTuru]}</span>${SONU[p.sonu] ? ` <span class="rozet ${p.sonu}">${SONU[p.sonu]}</span>` : ""}
@@ -411,14 +438,14 @@
     return `<button class="rekor" type="button" data-git="${p.no}"><small>${baslik}</small><b>${esc(p.ad)}</b><span>${deger}</span></button>`;
   }
   function genelHTML() {
-    const enUzun = P.reduce((a, b) => (b.gun > a.gun ? b : a));
-    const enKisa = P.reduce((a, b) => (b.gun < a.gun ? b : a));
-    const enGenc = P.reduce((a, b) => (b.yas.y < a.yas.y ? b : a));
-    const kesinler = P.filter((p) => !p.yas.yak);
+    const enUzun = PS.reduce((a, b) => (b.gun > a.gun ? b : a));
+    const enKisa = PS.reduce((a, b) => (b.gun < a.gun ? b : a));
+    const enGenc = PS.reduce((a, b) => (b.yas.y < a.yas.y ? b : a));
+    const kesinler = PS.filter((p) => !p.yas.yak);
     const enYasli = kesinler.reduce((a, b) => (b.yas.y > a.yas.y ? b : a));
-    const gencTaht = P.reduce((a, b) => (b.tahtYas.y < a.tahtYas.y ? b : a));
-    const yasliTaht = P.reduce((a, b) => (b.tahtYas.y > a.tahtYas.y ? b : a));
-    const say = (f) => P.filter(f).length;
+    const gencTaht = PS.reduce((a, b) => (b.tahtYas.y < a.tahtYas.y ? b : a));
+    const yasliTaht = PS.reduce((a, b) => (b.tahtYas.y > a.tahtYas.y ? b : a));
+    const say = (f) => PS.filter(f).length;
     return `
       <header class="bilgi-bas genel" style="--renk:#b7791f">
         <span class="tutamac" aria-hidden="true"></span>
@@ -507,7 +534,7 @@
     kartDurum();
     cizelgeSecim();
     bilgiCiz();
-    history.replaceState(null, "", p ? "#p" + p.no : location.pathname + location.search);
+    history.replaceState(null, "", p ? hashOf(p) : location.pathname + location.search);
     if (mq.matches) sayfa(p ? (durum.sayfa === "acik" ? "acik" : "gozat") : "gozat");
     if (p && kaydir) {
       const k = $("#p" + p.no, liste);
@@ -548,15 +575,15 @@
 
   mq.addEventListener("change", () => sayfa(durum.sayfa));
   addEventListener("hashchange", () => {
-    const h = location.hash.match(/^#p(\d{1,2})$/);
-    if (h && byNo(+h[1]) && +h[1] !== durum.secili) sec(+h[1], { kaydir: true, ac: true });
+    const n = hashNo(location.hash);
+    if (n && n !== durum.secili) sec(n, { kaydir: true, ac: true });
   });
 
   /* ── Başlat ─────────────────────────────── */
   listeCiz();
-  const m = location.hash.match(/^#p(\d{1,2})$/);
-  if (m && byNo(+m[1])) {
-    sec(+m[1], { kaydir: true, ac: true });
+  const ilkNo = hashNo(location.hash);
+  if (ilkNo) {
+    sec(ilkNo, { kaydir: true, ac: true });
   } else {
     bilgiCiz();
     sayfa("gozat");
